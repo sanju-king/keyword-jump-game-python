@@ -12,7 +12,7 @@ gameDisplay = pygame.display.set_mode((WIDTH, HEIGHT))#setting game display size
 pygame.display.set_caption('DataFlair- Keyboard Jump Game')
 background = pygame.image.load('keyback.jpg')
 background = pygame.transform.scale(background, (WIDTH, HEIGHT))  #scale image 
-font = pygame.font.Font('comic.ttf', 40)
+font = pygame.font.SysFont('comicsansms', 40)  # falls back to pygame's default font
 
 
 ## function to get words randomly
@@ -30,7 +30,7 @@ new_word()
 
 
 #function to draw text
-font_name = pygame.font.match_font('comic.ttf')
+font_name = pygame.font.match_font('comicsansms')
 def draw_text(display, text, size, x, y):
     font = pygame.font.Font(font_name, size)
     text_surface = font.render(text, True, black)
@@ -106,4 +106,3 @@ while True:
         pygame.display.update()
     else:
         game_front_screen()
-
